@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Continuous Improvement Evidence Inventory</title>
+<style>
+:root{
+  --navy:#12395b; --blue:#0563a8; --teal:#087f7a; --light:#f3f7fa;
+  --border:#b9c9d5; --text:#1d2a33; --muted:#52636f; --focus:#d05a00;
+  --white:#fff; --warn:#8a3b00;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#eef3f6;color:var(--text);font-family:Arial,Helvetica,sans-serif;line-height:1.55}
+.skip-link{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+.skip-link:focus{position:fixed;left:1rem;top:1rem;width:auto;height:auto;z-index:1000;padding:.7rem 1rem;background:#fff;color:#102f4a;border:3px solid var(--focus);border-radius:.3rem;font-weight:bold}
+header{background:var(--navy);color:#fff;padding:2.3rem 1rem 2rem}
+.wrap{max-width:1050px;margin:auto}
+header p{max-width:850px;margin:.5rem 0 0}
+h1{font-size:2rem;line-height:1.2;margin:0}
+h2{color:var(--navy);font-size:1.45rem;line-height:1.25;margin-top:0}
+h3{font-size:1.1rem;color:var(--navy);margin:.2rem 0 .3rem}
+main{max-width:1050px;margin:1.4rem auto 7rem;padding:0 1rem}
+.intro,.section-card,.summary{background:var(--white);border:1px solid var(--border);border-radius:.55rem;padding:1.25rem;margin-bottom:1rem;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.callout{border-left:5px solid var(--teal);background:#edf9f7;padding:.8rem 1rem;margin:1rem 0}
+.small{font-size:.94rem;color:var(--muted)}
+.required-note{font-size:.93rem;margin:0 0 1rem}
+.required-mark{color:#a10000;font-weight:bold}
+label{display:block;font-weight:bold;margin:.9rem 0 .3rem}
+input[type="text"],select,textarea{width:100%;font:inherit;border:1.5px solid #718796;border-radius:.3rem;padding:.65rem;background:#fff;color:var(--text)}
+textarea{min-height:95px;resize:vertical}
+input:focus,select:focus,textarea:focus,button:focus,summary:focus{outline:3px solid var(--focus);outline-offset:2px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+details{border:1px solid var(--border);border-radius:.5rem;background:#fff;margin:1rem 0;overflow:hidden}
+summary{cursor:pointer;padding:1rem 1.15rem;font-weight:bold;color:var(--navy);font-size:1.08rem}
+summary::marker{color:var(--blue)}
+.detail-content{padding:0 1.15rem 1.15rem}
+.fieldset{border:0;padding:0;margin:1rem 0}
+legend{font-weight:bold;margin-bottom:.45rem}
+.checklist{display:grid;gap:.48rem}
+.checkitem{display:flex;align-items:flex-start;gap:.6rem;padding:.25rem .15rem;border-radius:.2rem}
+.checkitem:hover{background:#f1f6f9}
+.checkitem input{margin-top:.3rem;width:1.05rem;height:1.05rem;flex:0 0 auto}
+.inline-other{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
+.inline-other input[type="text"]{width:min(100%,440px);display:inline-block}
+.actions{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:2px solid var(--border);padding:.7rem 1rem;z-index:20}
+.action-inner{max-width:1050px;margin:auto;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+button,.file-label{font:inherit;font-weight:bold;border:2px solid var(--blue);background:#fff;color:var(--navy);padding:.58rem .85rem;border-radius:.3rem;cursor:pointer}
+button.primary{background:var(--blue);color:#fff}
+button.danger{border-color:#9c2e2e;color:#7d1f1f}
+.file-label input{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+#saveStatus{font-size:.9rem;color:#31515f;margin-left:auto}
+.summary{margin-top:1.25rem}
+.summary h2{margin-bottom:.3rem}
+.summary-block{margin:1rem 0;padding:1rem;background:#f7fafb;border-left:4px solid var(--teal)}
+.summary-block h3{margin-top:0}
+.summary ul{margin:.3rem 0 .2rem 1.1rem;padding-left:.75rem}
+.empty{color:var(--muted);font-style:italic}
+.print-only{display:none}
+@media(max-width:720px){.grid{grid-template-columns:1fr}h1{font-size:1.6rem}#saveStatus{width:100%;margin-left:0}.actions{position:static}}
+@media print{
+  @page{margin:.55in}
+  body{background:#fff;font-size:10.5pt}
+  .skip-link,header,.intro,details,.actions,.screen-only{display:none!important}
+  main{max-width:none;margin:0;padding:0}
+  #submissionSummary{display:block!important;border:0;box-shadow:none;padding:0;margin:0}
+  .summary-block{break-inside:avoid;background:#fff;border:1px solid #b8c4cc;margin:.45rem 0;padding:.6rem}
+  h2{font-size:16pt} h3{font-size:11pt}
+  .print-only{display:block}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#inventory-form">Skip to inventory form</a>
+<header>
+  <div class="wrap">
+    <h1>Continuous Improvement Evidence Inventory</h1>
+    <p>Explore practical ways to understand whether one planned improvement is helping learners in your teaching context.</p>
+  </div>
+</header>
+
+<main id="inventory-form">
+  <section class="intro" aria-labelledby="purpose-heading">
+    <h2 id="purpose-heading">Purpose</h2>
+    <p>Use this inventory to identify information you already have—or could realistically gather—to understand how learners experience an improvement from your Blueprint. Select only the statements that are meaningful in your setting. You do not need to respond to every item.</p>
+    <div class="callout"><strong>Keep the scope manageable.</strong> Focus on one learner-entry or ongoing teaching-practice improvement you are most likely to implement, pilot, or refine first. A brief learner check-in, review of recurring questions, focused observation, or colleague input may be more useful than a formal survey.</div>
+    <p class="required-note"><span class="required-mark">*</span> Fields marked <strong>required</strong> identify the core information expected in your submitted inventory.</p>
+  </section>
+
+  <section class="section-card" aria-labelledby="context-heading">
+    <h2 id="context-heading">Your Teaching Context</h2>
+    <div class="grid">
+      <div><label for="environment">Primary learning environment <span class="required-mark">*</span></label>
+      <select id="environment" data-field><option value="">Select one</option><option>Classroom or course setting</option><option>Laboratory</option><option>Simulation</option><option>Clinical setting</option><option>Online learning environment</option><option>Combination or other setting</option></select></div>
+      <div><label for="modality">Primary modality <span class="required-mark">*</span></label>
+      <select id="modality" data-field><option value="">Select one</option><option>In person</option><option>Online</option><option>Hybrid</option><option>Varies by activity</option></select></div>
+    </div>
+    <label for="experience">Course, rotation, session, or learning experience</label>
+    <input id="experience" type="text" data-field>
+    <label for="improvement">Improvement I am considering first <span class="required-mark">*</span></label>
+    <textarea id="improvement" data-field placeholder="Review Blueprint Parts 2 and 3. Identify the learner-entry or ongoing teaching-practice improvement you are most likely to implement, pilot, or refine first."></textarea>
+  </section>
+
+  <details open>
+    <summary>1. Clarify What You Need to Learn</summary>
+    <div class="detail-content">
+      <p class="small">Select outcomes you would like to understand more clearly.</p>
+      <fieldset class="fieldset"><legend>I would like to better understand whether this improvement helps learners:</legend>
+      <div class="checklist" data-group="Need to learn">
+        <label class="checkitem"><input type="checkbox" value="Understand the purpose, expectations, roles, or routines of the learning experience.">Understand the purpose, expectations, roles, or routines of the learning experience.</label>
+        <label class="checkitem"><input type="checkbox" value="Locate essential information, materials, technology, or support.">Locate essential information, materials, technology, or support.</label>
+        <label class="checkitem"><input type="checkbox" value="Feel prepared to begin or participate in learning.">Feel prepared to begin or participate in learning.</label>
+        <label class="checkitem"><input type="checkbox" value="Participate, ask questions, or seek clarification.">Participate, ask questions, or seek clarification.</label>
+        <label class="checkitem"><input type="checkbox" value="Practice, apply learning, or develop confidence appropriately.">Practice, apply learning, or develop confidence appropriately.</label>
+        <label class="checkitem"><input type="checkbox" value="Receive and use feedback or coaching.">Receive and use feedback or coaching.</label>
+        <label class="checkitem"><input type="checkbox" value="Respond productively to uncertainty, incomplete answers, or mistakes.">Respond productively to uncertainty, incomplete answers, or mistakes.</label>
+        <label class="checkitem"><input type="checkbox" value="Know when and how to access additional support.">Know when and how to access additional support.</label>
+        <label class="checkitem"><input type="checkbox" value="Experience an appropriate balance of support and challenge.">Experience an appropriate balance of support and challenge.</label>
+        <label class="checkitem inline-other"><input type="checkbox" data-other="needOther" value="Other outcome:">Other outcome: <input id="needOther" type="text" data-field></label>
+      </div></fieldset>
+      <label for="needNote">What is the most important question you want to answer about this improvement?</label>
+      <textarea id="needNote" data-field></textarea>
+    </div>
+  </details>
+
+  <details>
+    <summary>2. Evidence Already Available</summary>
+    <div class="detail-content">
+      <p class="small">Select information you already review or could reasonably review. No single source fully represents the learner experience.</p>
+      <fieldset class="fieldset"><legend>Information I already review or could reasonably review includes:</legend>
+      <div class="checklist" data-group="Evidence already available">
+        <label class="checkitem"><input type="checkbox" value="Questions learners ask in class, online, during practice, or in clinical settings.">Questions learners ask in class, online, during practice, or in clinical settings.</label>
+        <label class="checkitem"><input type="checkbox" value="Participation patterns, such as who contributes, asks questions, or seeks assistance.">Participation patterns, such as who contributes, asks questions, or seeks assistance.</label>
+        <label class="checkitem"><input type="checkbox" value="Learner work, practice attempts, reflections, discussion contributions, or assignments.">Learner work, practice attempts, reflections, discussion contributions, or assignments.</label>
+        <label class="checkitem"><input type="checkbox" value="Observations of learner performance, skill practice, reasoning, communication, or teamwork.">Observations of learner performance, skill practice, reasoning, communication, or teamwork.</label>
+        <label class="checkitem"><input type="checkbox" value="Patterns in missed work, preparation, attendance, completion, or requests for clarification.">Patterns in missed work, preparation, attendance, completion, or requests for clarification.</label>
+        <label class="checkitem"><input type="checkbox" value="Feedback from learners during a course, rotation, laboratory sequence, simulation series, or online module.">Feedback from learners during a course, rotation, laboratory sequence, simulation series, or online module.</label>
+        <label class="checkitem"><input type="checkbox" value="End-of-course or end-of-rotation feedback.">End-of-course or end-of-rotation feedback.</label>
+        <label class="checkitem"><input type="checkbox" value="Input from a co-instructor, preceptor, facilitator, colleague, or teaching consultant.">Input from a co-instructor, preceptor, facilitator, colleague, or teaching consultant.</label>
+        <label class="checkitem"><input type="checkbox" value="Existing course, program, clinical-site, or learning-management-system information.">Existing course, program, clinical-site, or learning-management-system information.</label>
+        <label class="checkitem"><input type="checkbox" value="I am not yet sure what information is available.">I am not yet sure what information is available.</label>
+      </div></fieldset>
+      <label for="availableNote">Which existing source may be especially useful, and what might it help you understand?</label>
+      <textarea id="availableNote" data-field></textarea>
+    </div>
+  </details>
+
+  <details>
+    <summary>3. Feasible Ways to Gather Learner Input</summary>
+    <div class="detail-content">
+      <fieldset class="fieldset"><legend>One or more feasible approaches in my context could include:</legend>
+      <div class="checklist" data-group="Feasible approaches">
+        <label class="checkitem"><input type="checkbox" value="A brief check-in question during or after a learning activity.">A brief check-in question during or after a learning activity.</label>
+        <label class="checkitem"><input type="checkbox" value="An anonymous one- or two-question poll or survey.">An anonymous one- or two-question poll or survey.</label>
+        <label class="checkitem"><input type="checkbox" value="An exit prompt about what helped, what remains unclear, or what would improve the next learning experience.">An exit prompt about what helped, what remains unclear, or what would improve the next learning experience.</label>
+        <label class="checkitem"><input type="checkbox" value="A midpoint feedback prompt during a course, rotation, or sequence of activities.">A midpoint feedback prompt during a course, rotation, or sequence of activities.</label>
+        <label class="checkitem"><input type="checkbox" value="An informal conversation with learners about a specific aspect of the experience.">An informal conversation with learners about a specific aspect of the experience.</label>
+        <label class="checkitem"><input type="checkbox" value="A structured debrief, reflection, or self-assessment following practice or performance.">A structured debrief, reflection, or self-assessment following practice or performance.</label>
+        <label class="checkitem"><input type="checkbox" value="Review of recurring learner questions or points of confusion.">Review of recurring learner questions or points of confusion.</label>
+        <label class="checkitem"><input type="checkbox" value="A peer observation or review focused on one aspect of the learning environment.">A peer observation or review focused on one aspect of the learning environment.</label>
+        <label class="checkitem"><input type="checkbox" value="Review of learner-facing materials, organization, instructions, or the online course space with a colleague.">Review of learner-facing materials, organization, instructions, or the online course space with a colleague.</label>
+        <label class="checkitem inline-other"><input type="checkbox" data-other="approachOther" value="Another approach:">Another approach: <input id="approachOther" type="text" data-field></label>
+      </div></fieldset>
+      <label for="inputNote">What is one concise question you could ask learners or one focused aspect of the experience you could observe?</label>
+      <textarea id="inputNote" data-field></textarea>
+    </div>
+  </details>
+
+  <details>
+    <summary>4. Feasibility, Constraints, and Collaboration</summary>
+    <div class="detail-content">
+      <fieldset class="fieldset"><legend>Factors that may affect my ability to implement or evaluate this improvement include:</legend>
+      <div class="checklist" data-group="Constraints and collaboration">
+        <label class="checkitem"><input type="checkbox" value="Available time before, during, or after the learning experience.">Available time before, during, or after the learning experience.</label>
+        <label class="checkitem"><input type="checkbox" value="Group size or number of learners.">Group size or number of learners.</label>
+        <label class="checkitem"><input type="checkbox" value="Clinical workflow, patient-care responsibilities, or supervision requirements.">Clinical workflow, patient-care responsibilities, or supervision requirements.</label>
+        <label class="checkitem"><input type="checkbox" value="Scheduling, course sequence, or limited opportunities for follow-up.">Scheduling, course sequence, or limited opportunities for follow-up.</label>
+        <label class="checkitem"><input type="checkbox" value="Multiple faculty members, preceptors, sites, sections, or teams.">Multiple faculty members, preceptors, sites, sections, or teams.</label>
+        <label class="checkitem"><input type="checkbox" value="Technology, learning-management-system, equipment, or space limitations.">Technology, learning-management-system, equipment, or space limitations.</label>
+        <label class="checkitem"><input type="checkbox" value="Program, accreditation, assessment, safety, or professional requirements.">Program, accreditation, assessment, safety, or professional requirements.</label>
+        <label class="checkitem"><input type="checkbox" value="Need for coordination with a course director, colleague, staff member, clinical partner, or program leader.">Need for coordination with a course director, colleague, staff member, clinical partner, or program leader.</label>
+        <label class="checkitem"><input type="checkbox" value="Need for additional teaching, technology, or institutional support.">Need for additional teaching, technology, or institutional support.</label>
+        <label class="checkitem"><input type="checkbox" value="No significant constraints are apparent at this time.">No significant constraints are apparent at this time.</label>
+      </div></fieldset>
+      <label for="constraintNote">What is one constraint you will need to plan for, and what support or collaboration may help?</label>
+      <textarea id="constraintNote" data-field></textarea>
+    </div>
+  </details>
+
+  <details>
+    <summary>5. Review, Response, and Adjustment</summary>
+    <div class="detail-content">
+      <fieldset class="fieldset"><legend>If I gather evidence about this improvement, I expect that I may need to:</legend>
+      <div class="checklist" data-group="Possible responses">
+        <label class="checkitem"><input type="checkbox" value="Continue the practice as planned.">Continue the practice as planned.</label>
+        <label class="checkitem"><input type="checkbox" value="Clarify instructions, expectations, or communication.">Clarify instructions, expectations, or communication.</label>
+        <label class="checkitem"><input type="checkbox" value="Adjust the timing, sequence, format, or amount of guidance.">Adjust the timing, sequence, format, or amount of guidance.</label>
+        <label class="checkitem"><input type="checkbox" value="Provide another opportunity for practice, feedback, or questions.">Provide another opportunity for practice, feedback, or questions.</label>
+        <label class="checkitem"><input type="checkbox" value="Make materials, resources, or support pathways easier to find.">Make materials, resources, or support pathways easier to find.</label>
+        <label class="checkitem"><input type="checkbox" value="Adapt the practice for a different group, clinical site, modality, or learning activity.">Adapt the practice for a different group, clinical site, modality, or learning activity.</label>
+        <label class="checkitem"><input type="checkbox" value="Consult with a colleague, coordinator, preceptor, or TLC consultant.">Consult with a colleague, coordinator, preceptor, or TLC consultant.</label>
+        <label class="checkitem"><input type="checkbox" value="Reconsider whether the improvement is feasible or appropriate in its current form.">Reconsider whether the improvement is feasible or appropriate in its current form.</label>
+        <label class="checkitem"><input type="checkbox" value="Gather additional information before making a decision.">Gather additional information before making a decision.</label>
+      </div></fieldset>
+      <label for="responseNote">If learners identify a concern, what is one realistic adjustment you might be able to make?</label>
+      <textarea id="responseNote" data-field></textarea>
+    </div>
+  </details>
+
+  <section class="section-card" aria-labelledby="synthesis-heading">
+    <h2 id="synthesis-heading">Initial Evidence Plan</h2>
+    <p class="small">These fields help you prepare for Blueprint Part 4. They do not replace the final plan.</p>
+    <label for="feasibleEvidence">My most feasible evidence source is: <span class="required-mark">*</span></label>
+    <textarea id="feasibleEvidence" data-field></textarea>
+    <label for="reviewTiming">I will know it is time to review and decide what to adjust when: <span class="required-mark">*</span></label>
+    <textarea id="reviewTiming" data-field></textarea>
+  </section>
+
+  <section id="submissionSummary" class="summary" aria-live="polite" aria-labelledby="summary-heading">
+    <p class="print-only"><strong>Continuous Improvement Evidence Inventory</strong></p>
+    <h2 id="summary-heading">Your Submission Summary</h2>
+    <p class="screen-only small">This summary updates as you work. Select <strong>Print / Save as PDF</strong> to create your submission-ready document.</p>
+    <div id="summaryContent"></div>
+  </section>
+</main>
+
+<div class="actions screen-only">
+  <div class="action-inner">
+    <button class="primary" type="button" id="printBtn">Print / Save as PDF</button>
+    <button type="button" id="backupBtn">Download Backup</button>
+    <label class="file-label" for="restoreFile">Restore Backup<input id="restoreFile" type="file" accept=".json,application/json"></label>
+    <button class="danger" type="button" id="clearBtn">Clear Responses</button>
+    <span id="saveStatus" role="status" aria-live="polite">Responses save automatically in this browser.</span>
+  </div>
+</div>
+
+<script>
+const STORAGE_KEY = 'sle-continuous-improvement-evidence-inventory-v1';
+const fields = [...document.querySelectorAll('[data-field]')];
+const checks = [...document.querySelectorAll('input[type="checkbox"]')];
+const status = document.getElementById('saveStatus');
+
+function getData(){
+  const data={fields:{}, checks:{}};
+  fields.forEach(el=>data.fields[el.id]=el.value);
+  checks.forEach((el,i)=>data.checks[i]=el.checked);
+  return data;
+}
+function save(announce=true){
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(getData()));
+  if(announce){status.textContent='Progress saved in this browser.'; setTimeout(()=>status.textContent='Responses save automatically in this browser.',2500)}
+  renderSummary();
+}
+function load(data){
+  if(!data) return;
+  fields.forEach(el=>{if(data.fields && Object.prototype.hasOwnProperty.call(data.fields,el.id)) el.value=data.fields[el.id]});
+  checks.forEach((el,i)=>{if(data.checks && Object.prototype.hasOwnProperty.call(data.checks,i)) el.checked=data.checks[i]});
+  renderSummary();
+}
+function escapeHTML(s){return String(s||'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]));}
+function textValue(id){return document.getElementById(id)?.value.trim()||''}
+function groupItems(name){
+  const group=document.querySelector(`[data-group="${name}"]`);
+  if(!group)return[];
+  return [...group.querySelectorAll('input[type="checkbox"]:checked')].map(c=>{
+    let val=c.value;
+    if(c.dataset.other){const other=textValue(c.dataset.other); if(other) val += ' '+other; else if(val.endsWith(':')) val='';}
+    return val;
+  }).filter(Boolean);
+}
+function list(items){return items.length?'<ul>'+items.map(x=>'<li>'+escapeHTML(x)+'</li>').join('')+'</ul>':'<p class="empty">No selections recorded.</p>'}
+function para(value){return value?'<p>'+escapeHTML(value).replace(/\n/g,'<br>')+'</p>':'<p class="empty">No response recorded.</p>'}
+function block(title, body){return '<section class="summary-block"><h3>'+title+'</h3>'+body+'</section>'}
+function renderSummary(){
+  const context = [
+    ['Primary learning environment',textValue('environment')],
+    ['Primary modality',textValue('modality')],
+    ['Learning experience',textValue('experience')],
+    ['Improvement considered first',textValue('improvement')]
+  ].filter(x=>x[1]).map(x=>'<p><strong>'+x[0]+':</strong> '+escapeHTML(x[1])+'</p>').join('') || '<p class="empty">No context information recorded.</p>';
+  let out=block('Teaching Context and Selected Improvement',context);
+  out+=block('What I Need to Learn',list(groupItems('Need to learn'))+ '<p><strong>Most important question:</strong></p>'+para(textValue('needNote')));
+  out+=block('Evidence Already Available',list(groupItems('Evidence already available'))+'<p><strong>Useful existing source:</strong></p>'+para(textValue('availableNote')));
+  out+=block('Feasible Learner-Input Approaches',list(groupItems('Feasible approaches'))+'<p><strong>Focused question or observation:</strong></p>'+para(textValue('inputNote')));
+  out+=block('Constraints, Collaborators, and Support Needs',list(groupItems('Constraints and collaboration'))+'<p><strong>Planning consideration:</strong></p>'+para(textValue('constraintNote')));
+  out+=block('Review and Adjustment',list(groupItems('Possible responses'))+'<p><strong>Possible adjustment:</strong></p>'+para(textValue('responseNote')));
+  out+=block('Initial Evidence Plan','<p><strong>My most feasible evidence source is:</strong></p>'+para(textValue('feasibleEvidence'))+'<p><strong>I will know it is time to review and decide what to adjust when:</strong></p>'+para(textValue('reviewTiming')));
+  document.getElementById('summaryContent').innerHTML=out;
+}
+fields.forEach(el=>el.addEventListener('input',()=>save(false)));
+fields.forEach(el=>el.addEventListener('change',()=>save(false)));
+checks.forEach(el=>el.addEventListener('change',()=>save(false)));
+document.getElementById('printBtn').addEventListener('click',()=>{save(false);window.print()});
+document.getElementById('backupBtn').addEventListener('click',()=>{
+  const blob=new Blob([JSON.stringify(getData(),null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Continuous_Improvement_Evidence_Inventory_Backup.json';a.click();URL.revokeObjectURL(a.href);
+  status.textContent='Backup downloaded.';setTimeout(()=>status.textContent='Responses save automatically in this browser.',2500);
+});
+document.getElementById('restoreFile').addEventListener('change',e=>{
+  const file=e.target.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=()=>{try{load(JSON.parse(reader.result));save(false);status.textContent='Backup restored.'}catch(err){status.textContent='The selected file could not be restored. Please select a backup file created by this activity.'}setTimeout(()=>status.textContent='Responses save automatically in this browser.',3500)};
+  reader.readAsText(file); e.target.value='';
+});
+document.getElementById('clearBtn').addEventListener('click',()=>{
+  if(confirm('Clear all responses from this inventory? This cannot be undone unless you downloaded a backup.')){
+    fields.forEach(el=>el.value='');checks.forEach(el=>el.checked=false);localStorage.removeItem(STORAGE_KEY);renderSummary();
+    status.textContent='Responses cleared.';setTimeout(()=>status.textContent='Responses save automatically in this browser.',2500);
+  }
+});
+try{load(JSON.parse(localStorage.getItem(STORAGE_KEY)))}catch(e){} renderSummary();
+</script>
+</body>
+</html>
